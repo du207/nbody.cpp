@@ -163,17 +163,28 @@ void Game::render() {
     SDL_SetRenderDrawColor(renderer_, 30, 30, 30, 255);
     SDL_RenderClear(renderer_);
 
+    Vector2 com = state_.getCOM();
+
     int vm = state_.getViewMode();
     if (vm >= 0) {
         Vector2 posi = state_.getObjects().at(vm).getPosi();
         state_.setCX(posi.x);
         state_.setCY(posi.y);
     } else if (vm == -2) {
-        Vector2 com = state_.getCOM();
         state_.setCX(com.x);
         state_.setCY(com.y);
     }
-    
+
+    // draw COM
+    const int com_sz = 5;
+    const int com_x = state_.getViewX(com.x);
+    const int com_y = state_.getViewY(com.y);
+
+    SDL_SetRenderDrawColor(renderer_, 255, 0, 0, 0);
+    SDL_RenderLine(renderer_, com_x - com_sz, com_y - com_sz, com_x + com_sz, com_y + com_sz);
+    SDL_RenderLine(renderer_, com_x + com_sz, com_y - com_sz, com_x - com_sz, com_y + com_sz);
+
+
     for (const auto& obj : state_.getObjects()) {
         obj.render(renderer_, state_);
     }
